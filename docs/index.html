@@ -38,6 +38,16 @@ nav a:hover{color:var(--pink);text-decoration:underline}
 .get{width:fit-content;gap:12px;background:var(--pink);color:white;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:5px;margin:26px 0 10px}
 .get:hover{background:#762241}
 .top small{display:block;color:#66545a;font-size:14px}
+.prep{padding-bottom:0}
+.prep .pair{border-bottom:1px solid var(--rule);padding-bottom:clamp(40px,5vw,68px)}
+.prep svg{display:block;width:100%;max-width:440px;margin:0 auto 24px;color:var(--pink)}
+.prep h2{font-size:clamp(21px,2.1vw,27px);margin-bottom:10px;letter-spacing:0}
+.prep p{margin:0;max-width:30em}
+.prep article{justify-self:center}
+.prep text{fill:var(--deep);font:600 18px system-ui,sans-serif}
+.prep .light{fill:white}
+.prep .time{font:600 21px system-ui;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.prep svg{max-width:360px;margin-bottom:14px}}
 .dance{grid-template-columns:55% 40%}
 .shots{position:relative;padding:0 0 28px 14%}
 .shots img{border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px #48232914}
@@ -111,6 +121,56 @@ footer p{margin:0 0 8px}
   </div>
 </div></header>
 <main>
+<section class="band prep" aria-label="レッスンの曲を準備する"><div class="in pair">
+  <article>
+    <svg viewBox="0 0 420 164" role="img" aria-label="音楽CDを入れると、アルバム名の欄と取り込むボタンが表示されます">
+      <g transform="translate(87 82)">
+        <circle r="69" fill="#e1dbe6"/>
+        <path d="M0 0L-65-23A69 69 0 0 1-23-65ZM0 0L65 23A69 69 0 0 1 23 65Z" fill="#faf6f2"/>
+        <path d="M0 0L-62 30A69 69 0 0 1-68 12ZM0 0L62-30A69 69 0 0 1 68-12Z" fill="#facbc6"/>
+        <circle r="64" fill="none" stroke="white"/>
+        <circle r="26" fill="#aa91ab"/><circle r="16" fill="#f2eaf0"/><circle r="10" fill="white"/>
+      </g>
+      <path d="M171 82h34m-10-10 10 10-10 10" fill="none" stroke="currentColor" stroke-width="3"/>
+      <rect x="222" y="12" width="185" height="140" rx="9" fill="#fbf7f4" stroke="#e4dad7"/>
+      <text x="240" y="43">アルバム名</text>
+      <rect x="240" y="53" width="149" height="34" rx="3" fill="white" stroke="#d4c8c8"/>
+      <text x="250" y="77">ワルツ</text>
+      <rect x="278" y="99" width="111" height="39" rx="5" fill="currentColor"/>
+      <text class="light" x="334" y="125" text-anchor="middle">取り込む</text>
+    </svg>
+    <h2>CDを入れて、ひと押し</h2>
+    <p>PCに音楽CDを入れると、自動で取り込み画面が開きます。アルバム名は仮の名前のままでも、全曲まとめて取り込めます。</p>
+  </article>
+  <article>
+    <svg viewBox="0 0 420 164" role="img" aria-label="編集例。1分32秒の曲からフレーズを2つ抜き、テンポを調整して1分に">
+      <defs>
+        <pattern id="omit" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <rect width="8" height="8" fill="#fbf7f4"/><path d="M0 0v8" stroke="#d8c6c7" stroke-width="3"/>
+        </pattern>
+        <g id="phraseBC" fill="white" font-size="18" font-weight="600" font-family="system-ui">
+          <rect width="60" height="43" rx="4" fill="#aa5168"/><rect x="64" width="60" height="43" rx="4" fill="#624461"/>
+          <text x="30" y="28" class="light">B</text><text x="94" y="28" class="light">C</text>
+        </g>
+        <g id="introBar" fill="#382933" font-size="18" font-weight="600" font-family="system-ui"><rect width="52" height="43" rx="4" fill="#f5d6c5"/><text x="26" y="28">前奏</text></g>
+      </defs>
+      <g text-anchor="middle">
+        <use href="#introBar" x="6" y="16"/>
+        <rect x="62" y="16" width="124" height="43" rx="4" fill="url(#omit)"/>
+        <text x="92" y="44">B</text><text x="156" y="44">C</text>
+        <use href="#phraseBC" x="190" y="16"/>
+        <rect x="318" y="16" width="48" height="43" rx="4" fill="#aa5168"/><text class="light" x="342" y="44">B</text>
+        <text class="time" x="394" y="45">1:32</text>
+        <path d="M126 68v27m-9-9 9 9 9-9" fill="none" stroke="currentColor" stroke-width="3"/>
+        <use href="#introBar" x="6" y="105"/><use href="#phraseBC" x="62" y="105"/>
+        <rect x="190" y="105" width="48" height="43" rx="4" fill="#aa5168"/><text class="light" x="214" y="133">B</text>
+        <text class="time" x="269" y="134">1:00</text>
+      </g>
+    </svg>
+    <h2>長さを指定して自動編集</h2>
+    <p>「1分」など、仕上がりの時間を選ぶだけ。フレーズ単位で曲を切り貼りし、テンポも自動で微調整します。</p>
+  </article>
+</div></section>
 <section class="band"><div class="in dance">
   <div class="shots"><img src="pc.png" width="1050" height="730" alt="PCの画面。アルバムが並び、下に再生パネルがある"><img class="phone" src="phone.png" width="780" height="1560" alt="スマホの画面。曲の一覧と再生パネルがある"></div>
   <div class="uses">
@@ -148,8 +208,7 @@ footer p{margin:0 0 8px}
 <use href="#pcArt" x="50" y="224" width="260" height="165"/><text class="t" x="180" y="418" text-anchor="middle">PCが曲のライブラリ</text>
 <path class="a k" d="M180 434V500"/><text class="l" x="198" y="462">必ずつなぐ</text><text class="s" x="198" y="484">ケーブルかBluetooth</text>
 <use href="#ampArt" x="85" y="514" width="190" height="130"/><text class="t" x="180" y="672" text-anchor="middle">アンプとスピーカー</text></svg>
-  <h3>曲の取り込みと編集</h3>
-  <p>音楽CDはPCのCDドライブ（外付けも可）で取り込みます。WAV・MP3・M4A・WMAのファイルも追加できます。取り込んだ曲は、切ったりつないだりして長さを調整できます。</p>
+  <p>CDの取り込みにはPCのCDドライブ（外付けも可）を使います。手持ちのWAV・MP3・M4A・WMAファイルも追加できます。</p>
   <div class="tip"><h3>PCとアンプが離れているなら、Bluetoothレシーバーがおすすめ</h3>
   <p>アンプの音声入力（AUXやLINE IN）にBluetoothワイヤレスレシーバーをつなぐと、PCから長いケーブルを引かずに音を飛ばせます。PCは操作しやすい場所に置けます。</p>
   <p>PCにBluetooth機能が必要です。最初に一度、Windowsの「設定」→「Bluetoothとデバイス」でレシーバーを登録します。届く距離は10mほどが目安で、機種や壁などで変わります。レッスンの前に、実際の場所で音が途切れないか試してください。</p></div>
