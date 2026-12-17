@@ -1,0 +1,9 @@
+﻿BeatDeck 利用許諾
+
+Copyright (c) 2026 chiyo3
+
+1. 個人が BeatDeck を無料で利用することを許可します。
+2. BeatDeck の全部または一部を再配布することは禁止します。ほかのサイトやサービスへの掲載、改変したものの配布もこれに含みます。BeatDeck は https://github.com/chiyo3/beatdeck-releases の Releases から入手してください。
+3. BeatDeck は無保証で提供されます。作者は、BeatDeck の利用または利用できないことによって生じた損害について責任を負いません。
+4. BeatDeck は楽曲の利用許諾を与えません。レッスンでの再生、CD の取り込み、曲の編集などに必要な権利処理は、利用者自身が行ってください。
+5. BeatDeck に同梱している第三者のソフトウェアには、それぞれのライセンスが適用されます。詳しくは THIRD-PARTY-NOTICES.txt を参照してください。
