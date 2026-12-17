@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BeatDeck｜ダンス教室の音楽プレーヤー</title>
-<meta name="description" content="教室のWindows PCで曲を鳴らし、先生のスマホから選曲と速度を操作する音楽プレーヤーです。">
+<title>BeatDeck｜社交ダンス教室の音楽プレーヤー</title>
+<meta name="description" content="社交ダンスのレッスン用。教室のWindows PCで曲を鳴らし、先生のスマホから選曲と速度を操作する音楽プレーヤーです。">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -32,8 +32,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid #f59dbc;outline-offset:3
 .get{display:inline-block;background:#d23468;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px 28px;border-radius:14px;margin:10px 0 12px}
 .get:hover{background:#e04479}
 .top small{display:block;color:#d8cfdd;font-size:14px;line-height:1.7}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-.three p{margin:0}
+.dance{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.dance img{width:100%;max-width:440px;margin:auto}
+.uses>div+div{margin-top:24px}.uses p{margin:0}
+.start{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+.start img{width:100%}
 .steps{background:var(--soft)}
 ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:24px}
 ol li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
@@ -55,7 +58,7 @@ code{background:#f3edf2;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere
 footer{background:var(--deep);color:#e5dee9;font-size:15px}
 footer a{color:#ffb3cd;margin-right:20px}
 footer p{margin:0 0 8px}
-@media(max-width:760px){.hero,.three{grid-template-columns:minmax(0,1fr);gap:28px}.band{padding-inline:20px}}
+@media(max-width:760px){.hero,.dance,.start{grid-template-columns:minmax(0,1fr);gap:28px}.dance img,.start img{max-width:300px;margin:auto}.band{padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -65,7 +68,7 @@ footer p{margin:0 0 8px}
   <div class="hero">
     <div>
       <h1><span>教室の音楽を、</span><span>先生のスマホから。</span></h1>
-      <p>曲は教室のPCに入れて、アンプから鳴らします。先生は踊る場所に立ったまま、スマホで曲を選び、速さを変えられます。</p>
+      <p>社交ダンスのレッスンのための音楽プレーヤーです。曲は教室のPCに入れて、アンプから鳴らします。先生は踊る場所に立ったまま、スマホで曲を選び、速さを変えられます。</p>
       <a class="get" href="https://github.com/chiyo3/beatdeck-releases/releases/latest/download/BeatDeckApp-win-Setup.exe">Windows版をダウンロード</a>
       <small>無料・約100MB・64ビット版のWindows用<br>スマホにアプリを入れる必要はありません</small>
     </div>
@@ -102,20 +105,24 @@ footer p{margin:0 0 8px}
   <p>アンプの音声入力（AUXやLINE IN）にBluetoothワイヤレスレシーバーをつなぐと、PCから長いケーブルを引かずに音を飛ばせます。PCは操作しやすい場所に置けます。</p>
   <p>PCにBluetooth機能が必要です。最初に一度、Windowsの「設定」→「Bluetoothとデバイス」でレシーバーを登録します。届く距離は10mほどが目安で、機種や壁などで変わります。レッスンの前に、実際の場所で音が途切れないか試してください。</p></div>
 </div></section>
-<section class="band steps"><div class="in three">
+<section class="band steps"><div class="in dance">
+  <img src="waltz.svg" width="460" height="500" alt="ワルツを踊る男女のイラスト">
+  <div class="uses"><h2>レッスンで使う機能</h2>
   <div><h3>速さを変えて練習</h3><p>原曲の70〜130%まで、1%ずつ変えられます。音の高さは変わりません。</p></div>
   <div><h3>5秒後に再生</h3><p>ボタンを押してから位置につけます。1曲リピートと、曲間を空けた連続再生もできます。</p></div>
   <div><h3>CDも、手持ちの音源も</h3><p>音楽CDの取り込みと、WAV・MP3・M4A・WMAの追加ができます。曲を切ったりつないだりする編集もできます。</p></div>
+</div>
 </div></section>
 <section class="band" id="install"><div class="in">
   <h2>はじめかた</h2>
-  <ol>
+  <div class="start"><ol>
     <li><div><h3>PCにインストールする</h3><p>ダウンロードした <code>BeatDeckApp-win-Setup.exe</code> を開きます。管理者の権限は要りません。</p></div></li>
     <li><div><h3>警告が出たら、入手元を確かめる</h3><p>まだ発行元の署名がないため、「WindowsによってPCが保護されました」と出ることがあります。このページからダウンロードしたファイルなら、「詳細情報」→「実行」で進めます。</p></div></li>
     <li><div><h3>ネットワークを選び、接続を許可する</h3><p>選択画面が出たら、先生のスマホと同じネットワークを選びます。ファイアウォールの確認では「プライベート ネットワーク」を許可します。</p></div></li>
     <li><div><h3>スマホでQRコードを読む</h3><p>スマホを教室のWi-Fiにつなぎ、PC画面の「スマホを接続」を押して、出てきたQRコードをカメラで読みます。</p></div></li>
     <li><div><h3>アンプから音を出す</h3><p>PCとアンプを音声ケーブルかBluetoothでつなぎ、音の出力先をWindowsの「設定」→「システム」→「サウンド」で選びます。</p></div></li>
   </ol>
+  <img src="latin.svg" width="520" height="480" alt="ルンバを踊る男女のイラスト"></div>
 </div></section>
 <section class="band steps" id="help"><div class="in">
   <h2>困ったとき</h2>
