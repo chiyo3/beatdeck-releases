@@ -42,6 +42,7 @@ nav a:hover{color:var(--pink);text-decoration:underline}
 .prep .pair{border-bottom:1px solid var(--rule);padding-bottom:clamp(40px,5vw,68px)}
 .prep svg{display:block;width:100%;max-width:440px;margin:0 auto 24px;color:var(--pink)}
 .prep h2{font-size:clamp(21px,2.1vw,27px);margin-bottom:10px;letter-spacing:0}
+.prep h2 strong{color:var(--pink);font-weight:900}
 .prep p{margin:0;max-width:30em}
 .prep article{justify-self:center}
 .prep text{fill:var(--deep);font:600 18px system-ui,sans-serif}
@@ -99,9 +100,9 @@ footer p{margin:0 0 8px}
   .shots .phone{border-width:3px;border-radius:12px}
   ol li{gap:6px}
 }
-@media(max-width:360px){
-  nav a:first-child{display:none}
-  .prep h2{font-size:clamp(19px,6vw,21px)}
+@media(max-width:360px){nav a:first-child{display:none}}
+@media(max-width:375px){
+  .prep h2{font-size:clamp(18px,5.65vw,21px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -142,36 +143,36 @@ footer p{margin:0 0 8px}
       <rect x="278" y="99" width="111" height="39" rx="5" fill="currentColor"/>
       <text class="light" x="334" y="125" text-anchor="middle">取り込む</text>
     </svg>
-    <h2>CDを入れて、ひと押し</h2>
-    <p>PCに音楽CDを入れると、自動で取り込み画面が開きます。アルバム名は仮の名前のままでも、全曲まとめて取り込めます。</p>
+    <h2><strong>CDを入れるだけ</strong>でPCに取り込み</h2>
+    <p>音楽CDを入れると、取り込み画面が自動で開きます。アルバム名を確認して「取り込む」を押せば、全曲をまとめて保存できます。</p>
   </article>
   <article>
-    <svg viewBox="0 0 420 164" role="img" aria-label="編集例。1分32秒の曲からフレーズを2つ抜き、テンポを調整して1分に">
+    <svg viewBox="0 0 420 164" role="img" aria-label="編集例。3分32秒の曲からフレーズを2つ抜き、テンポを調整して2分に">
       <defs>
         <pattern id="omit" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
           <rect width="8" height="8" fill="#fbf7f4"/><path d="M0 0v8" stroke="#d8c6c7" stroke-width="3"/>
         </pattern>
-        <g id="phraseBC" fill="white" font-size="18" font-weight="600" font-family="system-ui">
-          <rect width="60" height="43" rx="4" fill="#aa5168"/><rect x="64" width="60" height="43" rx="4" fill="#624461"/>
-          <text x="30" y="28" class="light">B</text><text x="94" y="28" class="light">C</text>
+        <g id="ending" fill="white" font-size="18" font-weight="600" font-family="system-ui">
+          <rect width="46" height="43" rx="4" fill="#aa5168"/><rect x="50" width="46" height="43" rx="4" fill="#624461"/>
+          <rect x="100" width="44" height="43" rx="4" fill="#aa5168"/>
+          <text x="23" y="28">B</text><text x="73" y="28">C</text><text x="122" y="28">B</text>
         </g>
         <g id="introBar" fill="#382933" font-size="18" font-weight="600" font-family="system-ui"><rect width="52" height="43" rx="4" fill="#f5d6c5"/><text x="26" y="28">前奏</text></g>
       </defs>
       <g text-anchor="middle">
         <use href="#introBar" x="6" y="16"/>
-        <rect x="62" y="16" width="124" height="43" rx="4" fill="url(#omit)"/>
-        <text x="92" y="44">B</text><text x="156" y="44">C</text>
-        <use href="#phraseBC" x="190" y="16"/>
-        <rect x="318" y="16" width="48" height="43" rx="4" fill="#aa5168"/><text class="light" x="342" y="44">B</text>
-        <text class="time" x="394" y="45">1:32</text>
-        <path d="M126 68v27m-9-9 9 9 9-9" fill="none" stroke="currentColor" stroke-width="3"/>
-        <use href="#introBar" x="6" y="105"/><use href="#phraseBC" x="62" y="105"/>
-        <rect x="190" y="105" width="48" height="43" rx="4" fill="#aa5168"/><text class="light" x="214" y="133">B</text>
-        <text class="time" x="269" y="134">1:00</text>
+        <rect x="62" y="16" width="76" height="43" rx="4" fill="url(#omit)"/>
+        <rect x="142" y="16" width="76" height="43" rx="4" fill="url(#omit)"/>
+        <text x="100" y="44">B</text><text x="180" y="44">C</text>
+        <use href="#ending" x="222" y="16"/>
+        <text class="time" x="394" y="45">3:32</text>
+        <path d="M140 68v27m-9-9 9 9 9-9" fill="none" stroke="currentColor" stroke-width="3"/>
+        <use href="#introBar" x="6" y="105"/><use href="#ending" x="62" y="105"/>
+        <text class="time" x="236" y="134">2:00</text>
       </g>
     </svg>
-    <h2>「長さの指定だけ」で自動編集</h2>
-    <p>「1分」など、仕上がりの時間を選ぶだけ。フレーズ単位で曲を切り貼りし、テンポも自動で微調整します。</p>
+    <h2><strong>長さの指定だけ</strong>で自動編集</h2>
+    <p>たとえば、3分32秒の曲を2分に。仕上がりの時間を選ぶと、フレーズ単位で曲を切り貼りし、テンポも自動で微調整します。</p>
   </article>
 </div></section>
 <section class="band"><div class="in dance">
