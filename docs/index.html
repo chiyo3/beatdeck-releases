@@ -8,46 +8,54 @@
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-:root{--pink:#ae2855;--deep:#292433;--soft:#fae9ee}
+:root{--pink:#973652;--deep:#382933;--soft:#fbf7f4;--rule:#e4dad7}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:#fff;color:var(--deep);font:17px/1.8 system-ui,"Yu Gothic UI","Hiragino Sans",sans-serif;overflow-x:clip}
-.band{padding:clamp(40px,6vw,80px) max(5vw,20px)}
-.in{max-width:1080px;margin:auto}
-h1{font-size:clamp(30px,3.7vw,44px);line-height:1.25;margin:0 0 18px;text-wrap:balance}
-h1 span{display:inline-block}
-h2{font-size:clamp(25px,3.2vw,34px);line-height:1.35;margin:0 0 24px}
-h3{font-size:19px;margin:0 0 6px}
-p{margin:0 0 14px;max-width:42em}
+body{margin:0;color:var(--deep);font:16px/1.95 "Yu Gothic Medium","Hiragino Sans",Meiryo,sans-serif}
+.band{padding:clamp(44px,6vw,84px) max(5vw,20px)}
+.in{max-width:1120px;margin:auto}
+h1,h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.035em}
+h1{font-size:clamp(32px,3.55vw,44px);line-height:1.45;margin:12px 0 20px}
+h2{font-size:clamp(25px,2.6vw,32px);line-height:1.5;margin:0 0 28px}
+h3{font-size:18px;margin:0 0 6px;line-height:1.65}
+p{margin:0 0 14px;max-width:44em}
 img{display:block;max-width:100%;height:auto}
-a{color:var(--pink)}
-a:focus-visible,summary:focus-visible{outline:3px solid #f59dbc;outline-offset:3px}
-.top{overflow:hidden;background:var(--deep);color:#fff;padding-top:24px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px;margin-bottom:clamp(32px,5vw,64px)}
-.brand img{width:42px;border-radius:10px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
-.shots{position:relative;padding:0 0 40px 12%}
-.shots img{border-radius:14px;box-shadow:0 18px 50px #0008}
-.shots .phone{position:absolute;left:0;bottom:0;width:27%;border:5px solid #0f0c14;border-radius:22px}
-.get{display:inline-block;background:#d23468;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px 28px;border-radius:14px;margin:10px 0 12px}
-.get:hover{background:#e04479}
-.top small{display:block;color:#d8cfdd;font-size:14px;line-height:1.7}
-.dance{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
-.dance img,.start img{width:100%;border-radius:16px}
-.start{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
-.uses>div+div{margin-top:24px}.uses p{margin:0}
-.steps{background:var(--soft)}
+a{color:var(--pink);text-underline-offset:5px}
+a:focus-visible,summary:focus-visible{outline:3px solid #bf5378;outline-offset:3px}
+.top,.how,#help{background:var(--soft)}
+.top{padding-top:0}
+.mast,.brand,nav,.get{display:flex;align-items:center}
+.mast{justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--rule);margin-bottom:clamp(34px,5vw,68px)}
+.brand{gap:10px;font:700 24px system-ui;letter-spacing:-.04em}
+.brand img{width:36px;border-radius:8px}
+nav{gap:2.4em;font-size:15px}
+nav a{color:inherit;text-decoration:none}
+nav a:hover{color:var(--pink);text-decoration:underline}
+.hero,.dance,.start{display:grid;gap:5%;align-items:center}
+.hero{grid-template-columns:39% 56%}
+.hero img{grid-area:1/2;width:100%}
+.intro{color:var(--pink);font-size:15px;letter-spacing:.08em}
+.get{width:fit-content;gap:12px;background:var(--pink);color:white;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:5px;margin:26px 0 10px}
+.get:hover{background:#762241}
+.top small{display:block;color:#66545a;font-size:14px}
+.dance{grid-template-columns:55% 40%}
+.shots{position:relative;padding:0 0 28px 14%}
+.shots img{border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px #48232914}
+.shots .phone{position:absolute;left:0;bottom:0;width:27%;border:4px solid #292433;border-radius:20px}
+.uses p,ol p{margin:0}
+.uses h3{margin-top:22px;color:var(--pink)}
+.start{grid-template-columns:50% 45%}
 ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:24px}
-ol li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
-ol li:before{content:counter(n);width:44px;height:44px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;display:grid;place-items:center}
-ol p{margin:0}
+ol li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;gap:12px}
+ol li:before{content:counter(n,decimal-leading-zero);color:var(--pink);font:italic 24px/1.2 Georgia,serif}
 .map{width:100%;height:auto;margin:8px 0 28px}
 .map text{fill:var(--deep);font-size:17px}.map .t{font-size:21px;font-weight:700}.map .l{fill:var(--pink);font-weight:700}.map .s{font-size:16px}
 .map .a{fill:none;stroke:var(--pink);stroke-width:4;marker-end:url(#tip)}.map .d{stroke-dasharray:9 7}.map .k{stroke-width:8;marker-end:none;stroke-linecap:round}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
-main b{font-size:inherit}.note{margin-top:20px}.must{border:2px solid var(--pink);border-radius:14px;padding:16px 20px;max-width:none;margin:20px 0 0}
-@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr);gap:24px}}
-.tip{background:var(--soft);border-radius:16px;padding:24px 28px;margin-top:28px}.tip p:last-child{margin:0}
+.note,.tip{border-top:1px solid var(--rule);padding-top:24px;margin:28px 0 0}
+.must{max-width:48em;margin-bottom:32px}
+.tip p:last-child{margin:0}
+#network{border-top:1px solid var(--rule)}
 .tall{display:none;max-width:420px;margin-inline:auto}.tall .t{font-size:17px}.tall text{font-size:15px}.tall .s{font-size:14px}
 @media(max-width:980px){.wide{display:none}.tall{display:block}}
 details{border-bottom:1px solid #e0cbd5}
@@ -60,26 +68,64 @@ code{background:#f3edf2;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere
 footer{background:var(--deep);color:#e5dee9;font-size:15px}
 footer a{color:#ffb3cd;margin-right:20px}
 footer p{margin:0 0 8px}
-@media(max-width:760px){.hero,.dance,.start{grid-template-columns:minmax(0,1fr);gap:28px}.band{padding-inline:20px}}
+@media(max-width:980px){
+  .hero,.dance,.start,.pair{grid-template-columns:1fr;gap:32px}
+  .in{max-width:640px}
+  .hero img{grid-area:auto}
+  .hero>div{grid-row:1}
+  h1{font-size:clamp(27px,8.2vw,40px)}
+  .get{margin-top:20px}
+}
+@media(max-width:600px){
+  .mast{padding:14px 0;margin-bottom:28px}
+  .brand{font-size:19px;gap:6px}
+  .brand img{width:28px}
+  nav{gap:14px;font-size:13px}
+  .get{justify-content:center;width:100%;padding-inline:8px}
+  .top small{text-align:center;font-size:13px}
+  .intro{font-size:14px}
+  .hero img{width:calc(100% + 40px);max-width:none;margin-inline:-20px}
+  .top{padding-bottom:0}
+  .shots .phone{border-width:3px;border-radius:12px}
+  ol li{gap:6px}
+}
+@media(max-width:360px){nav a:first-child{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="band top"><div class="in">
-  <div class="brand"><img src="icon.png" alt="" width="180" height="180">BeatDeck</div>
+  <div class="mast">
+    <div class="brand"><img src="icon.png" alt="" width="180" height="180">BeatDeck</div>
+    <nav aria-label="使い方"><a href="#how">つなぎ方</a><a href="#install">はじめ方</a><a href="#help">困ったとき</a></nav>
+  </div>
   <div class="hero">
+    <img src="lesson.webp" width="1248" height="832" alt="社交ダンス教室で、スマホを手にした先生が、組んで練習する生徒のペアを笑顔で見守るイラスト">
     <div>
-      <h1><span>教室の音楽を、</span><span>先生のスマホから。</span></h1>
-      <p>社交ダンスのレッスンのための音楽プレーヤーです。曲は教室のPCに入れて、アンプから鳴らします。先生は踊る場所に立ったまま、スマホで曲を選び、速さを変えられます。</p>
-      <a class="get" href="https://github.com/chiyo3/beatdeck-releases/releases/latest/download/BeatDeckApp-win-Setup.exe">Windows版をダウンロード</a>
-      <small>無料・約100MB・64ビット版のWindows用<br>スマホにアプリを入れる必要はありません</small>
+      <p class="intro">社交ダンス教室の音楽プレーヤー</p>
+      <h1>フロアに立ったまま<br>スマホで選曲</h1>
+      <p>先生のスマホが、教室のPCのリモコンになります。曲の途中でテンポを落としたり、もう一度頭からかけたり。音はいつものスピーカーから流れます。</p>
+      <a class="get" href="https://github.com/chiyo3/beatdeck-releases/releases/latest/download/BeatDeckApp-win-Setup.exe"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Windows版をダウンロード</a>
+      <small>無料　／　Windows 64ビット版　約100MB</small>
     </div>
-    <div class="shots"><img src="pc.png" width="1050" height="730" alt="PCの画面。アルバムが並び、下に再生パネルがある"><img class="phone" src="phone.png" width="780" height="1560" alt="スマホの画面。曲の一覧と再生パネルがある"></div>
   </div>
 </div></header>
 <main>
+<section class="band"><div class="in dance">
+  <div class="shots"><img src="pc.png" width="1050" height="730" alt="PCの画面。アルバムが並び、下に再生パネルがある"><img class="phone" src="phone.png" width="780" height="1560" alt="スマホの画面。曲の一覧と再生パネルがある"></div>
+  <div class="uses">
+    <h2>レッスン中の操作</h2>
+    <h3>二人で組んでから曲をかけたいとき</h3>
+    <p>「5秒後に再生」を押すと、スマホを置いて相手と組む時間が取れます。</p>
+    <h3>ステップをゆっくり確かめたいとき</h3>
+    <p>音の高さを保ったまま、原曲の70〜130%の範囲で速さを1%ずつ調整できます。</p>
+    <h3>続けて踊るとき</h3>
+    <p>同じ曲を繰り返すほか、次の曲までに休憩を挟んで連続再生することもできます。</p>
+  </div>
+</div></section>
 <section class="band how" id="how"><div class="in">
-  <h2>PCが音を出し、スマホが操作する</h2>
+  <h2>教室の機器のつなぎ方</h2>
+  <p class="must"><b>PCとスマホを同じWi-Fiにつなぎます。</b>PCは同じルーターに有線でつないでもかまいません。スマホはブラウザーで操作でき、専用アプリは不要です。モバイル通信や外出先からは操作できません。</p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <marker id="tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ae2855"/></marker>
 <symbol id="cdArt" viewBox="0 0 150 150"><circle cx="75" cy="75" r="73" fill="#d9d3e2"/><path d="M75 75L20 27A73 73 0 0 1 62 3zM75 75L130 123A73 73 0 0 1 88 147z" fill="#f4f0f8"/><circle cx="75" cy="75" r="27" fill="#b9b0c6"/><circle cx="75" cy="75" r="12" fill="#fff"/></symbol>
@@ -88,13 +134,13 @@ footer p{margin:0 0 8px}
 <symbol id="ampArt" viewBox="0 0 190 150"><g id="spk"><rect width="58" height="146" rx="7" fill="#463d52"/><circle cx="29" cy="34" r="14" fill="#292433"/><circle cx="29" cy="34" r="5" fill="#a79db3"/><circle cx="29" cy="94" r="23" fill="#292433"/><circle cx="29" cy="94" r="9" fill="#a79db3"/></g><use href="#spk" x="132"/><rect x="63" y="96" width="64" height="50" rx="5" fill="#292433"/><circle cx="81" cy="121" r="10" fill="#f68db1"/><path d="M81 121v-8" stroke="#292433" stroke-width="3"/><path d="M100 115h18M100 127h18" stroke="#a79db3" stroke-width="4" stroke-linecap="round"/></symbol>
 </defs></svg>
 <svg class="map wide" viewBox="0 0 1080 490" role="img" aria-label="CDや音源を教室のPCに取り込むと、PCが曲のライブラリになる。PCはアンプとスピーカーにつないで音を出す。スマホは同じWi-FiからPCを操作するリモコンになる。">
-<text class="t" x="540" y="26" text-anchor="middle">PCが、曲のライブラリになる</text><use href="#pcArt" x="390" y="48" width="300" height="190"/>
+<text class="t" x="540" y="26" text-anchor="middle">教室のPCに曲を保存</text><use href="#pcArt" x="390" y="48" width="300" height="190"/>
 <use href="#cdArt" x="45" y="68" width="150" height="150"/><text class="t" x="120" y="256" text-anchor="middle">CDや手持ちの音源</text>
 <path class="a" d="M215 143H370"/><text class="l" x="292" y="126" text-anchor="middle">取り込む</text>
 <use href="#ampArt" x="880" y="68" width="190" height="150"/><text class="t" x="975" y="256" text-anchor="middle">アンプとスピーカー</text>
 <path class="a k" d="M708 143H860"/><text class="l" x="784" y="126" text-anchor="middle">必ずつなぐ</text><text class="s" x="784" y="172" text-anchor="middle">ケーブルか</text><text class="s" x="784" y="193" text-anchor="middle">Bluetooth</text>
 <use href="#phoneArt" x="500" y="336" width="80" height="150"/><path class="a d" d="M540 326V254"/><text class="l" x="560" y="297">同じWi-Fiで操作</text>
-<text class="t" x="606" y="400">スマホが、リモコンになる</text><text class="s" x="606" y="428">曲を選ぶ、速さを変える、止める</text></svg>
+<text class="t" x="606" y="400">先生のスマホ</text><text class="s" x="606" y="428">曲を選ぶ、速さを変える、止める</text></svg>
 <svg class="map tall" viewBox="0 0 360 680" role="img" aria-label="CDや音源を教室のPCに取り込むと、PCが曲のライブラリになる。PCはアンプとスピーカーにつないで音を出す。スマホは同じWi-FiからPCを操作するリモコンになる。">
 <use href="#cdArt" x="35" y="0" width="110" height="110"/><text class="t" x="90" y="136" text-anchor="middle">CDや音源</text>
 <use href="#phoneArt" x="241" y="0" width="58" height="110"/><text class="t" x="270" y="136" text-anchor="middle">スマホがリモコン</text>
@@ -102,22 +148,14 @@ footer p{margin:0 0 8px}
 <use href="#pcArt" x="50" y="224" width="260" height="165"/><text class="t" x="180" y="418" text-anchor="middle">PCが曲のライブラリ</text>
 <path class="a k" d="M180 434V500"/><text class="l" x="198" y="462">必ずつなぐ</text><text class="s" x="198" y="484">ケーブルかBluetooth</text>
 <use href="#ampArt" x="85" y="514" width="190" height="130"/><text class="t" x="180" y="672" text-anchor="middle">アンプとスピーカー</text></svg>
-  <p>音はPCから出るので、PCとアンプをつないでおく必要があります。CDの取り込みには、PCのCDドライブ（外付けでも可）を使います。</p>
-  <p class="must"><b>PCとスマホが、同じWi-Fiにつながっていることが条件です。</b>PCは、同じルーターに有線でつないでもかまいません。スマホのモバイル通信や、外出先からは操作できません。</p>
+  <h3>曲の取り込みと編集</h3>
+  <p>音楽CDはPCのCDドライブ（外付けも可）で取り込みます。WAV・MP3・M4A・WMAのファイルも追加できます。取り込んだ曲は、切ったりつないだりして長さを調整できます。</p>
   <div class="tip"><h3>PCとアンプが離れているなら、Bluetoothレシーバーがおすすめ</h3>
   <p>アンプの音声入力（AUXやLINE IN）にBluetoothワイヤレスレシーバーをつなぐと、PCから長いケーブルを引かずに音を飛ばせます。PCは操作しやすい場所に置けます。</p>
   <p>PCにBluetooth機能が必要です。最初に一度、Windowsの「設定」→「Bluetoothとデバイス」でレシーバーを登録します。届く距離は10mほどが目安で、機種や壁などで変わります。レッスンの前に、実際の場所で音が途切れないか試してください。</p></div>
 </div></section>
-<section class="band steps"><div class="in dance">
-  <img src="lesson.webp" width="1248" height="832" alt="社交ダンス教室で、スマホを手にした先生が、組んで練習する生徒のペアを笑顔で見守るイラスト">
-  <div class="uses"><h2>レッスンで使う機能</h2>
-  <div><h3>速さを変えて練習</h3><p>原曲の70〜130%まで、1%ずつ変えられます。音の高さは変わりません。</p></div>
-  <div><h3>5秒後に再生</h3><p>ボタンを押してから位置につけます。1曲リピートと、曲間を空けた連続再生もできます。</p></div>
-  <div><h3>CDも、手持ちの音源も</h3><p>音楽CDの取り込みと、WAV・MP3・M4A・WMAの追加ができます。曲を切ったりつないだりする編集もできます。</p></div>
-</div>
-</div></section>
 <section class="band" id="install"><div class="in">
-  <h2>はじめかた</h2>
+  <h2>はじめ方</h2>
   <div class="start"><ol>
     <li><div><h3>PCにインストールする</h3><p>ダウンロードした <code>BeatDeckApp-win-Setup.exe</code> を開きます。管理者の権限は要りません。</p></div></li>
     <li><div><h3>警告が出たら、入手元を確かめる</h3><p>まだ発行元の署名がないため、「WindowsによってPCが保護されました」と出ることがあります。このページからダウンロードしたファイルなら、「詳細情報」→「実行」で進めます。</p></div></li>
@@ -127,7 +165,7 @@ footer p{margin:0 0 8px}
   </ol>
   <img src="teach.webp" width="1248" height="832" alt="先生が生徒と組んで、ステップを教えているイラスト"></div>
 </div></section>
-<section class="band steps" id="help"><div class="in">
+<section class="band" id="help"><div class="in">
   <h2>困ったとき</h2>
   <details open><summary>スマホからつながらない</summary><div><ul>
     <li>スマホがPCと同じWi-Fiにつながっているか確かめます。来客用のWi-Fiやモバイル通信ではつながりません。</li>
@@ -140,16 +178,16 @@ footer p{margin:0 0 8px}
   <details><summary>新しい版への更新</summary><div><p>起動時に自動で確認し、ダウンロードします。PC画面にお知らせが出たら、BeatDeckを終了してもう一度開くと更新されます。レッスンの途中で切り替わることはありません。</p></div></details>
 </div></section>
 <section class="band" id="backup"><div class="in">
-  <h2>PCが壊れても、曲を戻せるように</h2>
+  <h2>曲のバックアップと復元</h2>
   <div class="pair">
-    <div><h3>ふだん：バックアップを取る</h3><p>CDを取り込んだり、曲を編集したりした日に、PC画面の「ライブラリをバックアップ」を押します。曲・曲名・ジャケットが1つのZIPになります。</p>
+    <div><h3>バックアップを取る</h3><p>CDを取り込んだり、曲を編集したりした日に、PC画面の「ライブラリをバックアップ」を押します。曲・曲名・ジャケットが1つのZIPになります。</p>
     <p>ZIPは、USBメモリーや外付けディスクなど、<b>教室のPCとは別の場所</b>に移してください。CD1枚（1時間）で約635MBになります。新しいZIPが無事に保存できてから、古いものを消します。</p></div>
-    <div><h3>いざというとき：曲を戻す</h3><p>新しいPCにBeatDeckをインストールし、PC画面の「バックアップから戻す」でZIPを選びます。ZIPは展開せず、そのまま選んでください。</p>
+    <div><h3>曲を戻す</h3><p>新しいPCにBeatDeckをインストールし、PC画面の「バックアップから戻す」でZIPを選びます。ZIPは展開せず、そのまま選んでください。</p>
     <p>戻すのは、そのPCに無い曲だけです。今ある曲を上書きしたり消したりしないので、間違えて二度選んでも大丈夫です。</p></div>
   </div>
   <p class="note">お気に入りの★と、PCの設定はバックアップに入りません。PCが替わると接続先も変わるので、スマホでQRコードを読み直してください。アンインストールの前にもバックアップをおすすめします。</p>
 </div></section>
-<section class="band steps" id="network"><div class="in">
+<section class="band" id="network"><div class="in">
   <h2>曲はインターネットに送りません</h2>
   <div class="pair">
     <div><h3>やりとりは教室のネットワークの中だけ</h3><p>曲、曲名、ジャケットの写真は教室のPCに保存し、スマホとは教室のネットワークの中で直接やりとりします。会員登録はありません。インターネットが使えないときも、Wi-Fiがつながっていれば再生と操作ができます。</p>
