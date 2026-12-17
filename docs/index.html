@@ -32,11 +32,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid #f59dbc;outline-offset:3
 .get{display:inline-block;background:#d23468;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px 28px;border-radius:14px;margin:10px 0 12px}
 .get:hover{background:#e04479}
 .top small{display:block;color:#d8cfdd;font-size:14px;line-height:1.7}
-.dance{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
-.dance img{width:100%;max-width:440px;margin:auto}
+.dance{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+.dance img,.start img{width:100%;border-radius:16px}
+.start{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
 .uses>div+div{margin-top:24px}.uses p{margin:0}
-.start{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
-.start img{width:100%}
 .steps{background:var(--soft)}
 ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:24px}
 ol li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
@@ -45,6 +44,9 @@ ol p{margin:0}
 .map{width:100%;height:auto;margin:8px 0 28px}
 .map text{fill:var(--deep);font-size:17px}.map .t{font-size:21px;font-weight:700}.map .l{fill:var(--pink);font-weight:700}.map .s{font-size:16px}
 .map .a{fill:none;stroke:var(--pink);stroke-width:4;marker-end:url(#tip)}.map .d{stroke-dasharray:9 7}.map .k{stroke-width:8;marker-end:none;stroke-linecap:round}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+main b{font-size:inherit}.note{margin-top:20px}.must{border:2px solid var(--pink);border-radius:14px;padding:16px 20px;max-width:none;margin:20px 0 0}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr);gap:24px}}
 .tip{background:var(--soft);border-radius:16px;padding:24px 28px;margin-top:28px}.tip p:last-child{margin:0}
 .tall{display:none;max-width:420px;margin-inline:auto}.tall .t{font-size:17px}.tall text{font-size:15px}.tall .s{font-size:14px}
 @media(max-width:980px){.wide{display:none}.tall{display:block}}
@@ -58,7 +60,7 @@ code{background:#f3edf2;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere
 footer{background:var(--deep);color:#e5dee9;font-size:15px}
 footer a{color:#ffb3cd;margin-right:20px}
 footer p{margin:0 0 8px}
-@media(max-width:760px){.hero,.dance,.start{grid-template-columns:minmax(0,1fr);gap:28px}.dance img,.start img{max-width:300px;margin:auto}.band{padding-inline:20px}}
+@media(max-width:760px){.hero,.dance,.start{grid-template-columns:minmax(0,1fr);gap:28px}.band{padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -100,13 +102,14 @@ footer p{margin:0 0 8px}
 <use href="#pcArt" x="50" y="224" width="260" height="165"/><text class="t" x="180" y="418" text-anchor="middle">PCが曲のライブラリ</text>
 <path class="a k" d="M180 434V500"/><text class="l" x="198" y="462">必ずつなぐ</text><text class="s" x="198" y="484">ケーブルかBluetooth</text>
 <use href="#ampArt" x="85" y="514" width="190" height="130"/><text class="t" x="180" y="672" text-anchor="middle">アンプとスピーカー</text></svg>
-  <p>音はPCから出るので、PCとアンプをつないでおく必要があります。スマホはPCと同じWi-Fiにつなぎます。CDの取り込みには、PCのCDドライブ（外付けでも可）を使います。</p>
+  <p>音はPCから出るので、PCとアンプをつないでおく必要があります。CDの取り込みには、PCのCDドライブ（外付けでも可）を使います。</p>
+  <p class="must"><b>PCとスマホが、同じWi-Fiにつながっていることが条件です。</b>PCは、同じルーターに有線でつないでもかまいません。スマホのモバイル通信や、外出先からは操作できません。</p>
   <div class="tip"><h3>PCとアンプが離れているなら、Bluetoothレシーバーがおすすめ</h3>
   <p>アンプの音声入力（AUXやLINE IN）にBluetoothワイヤレスレシーバーをつなぐと、PCから長いケーブルを引かずに音を飛ばせます。PCは操作しやすい場所に置けます。</p>
   <p>PCにBluetooth機能が必要です。最初に一度、Windowsの「設定」→「Bluetoothとデバイス」でレシーバーを登録します。届く距離は10mほどが目安で、機種や壁などで変わります。レッスンの前に、実際の場所で音が途切れないか試してください。</p></div>
 </div></section>
 <section class="band steps"><div class="in dance">
-  <img src="waltz.svg" width="460" height="500" alt="ワルツを踊る男女のイラスト">
+  <img src="lesson.webp" width="1248" height="832" alt="社交ダンス教室で、スマホを手にした先生が、組んで練習する生徒のペアを笑顔で見守るイラスト">
   <div class="uses"><h2>レッスンで使う機能</h2>
   <div><h3>速さを変えて練習</h3><p>原曲の70〜130%まで、1%ずつ変えられます。音の高さは変わりません。</p></div>
   <div><h3>5秒後に再生</h3><p>ボタンを押してから位置につけます。1曲リピートと、曲間を空けた連続再生もできます。</p></div>
@@ -122,7 +125,7 @@ footer p{margin:0 0 8px}
     <li><div><h3>スマホでQRコードを読む</h3><p>スマホを教室のWi-Fiにつなぎ、PC画面の「スマホを接続」を押して、出てきたQRコードをカメラで読みます。</p></div></li>
     <li><div><h3>アンプから音を出す</h3><p>PCとアンプを音声ケーブルかBluetoothでつなぎ、音の出力先をWindowsの「設定」→「システム」→「サウンド」で選びます。</p></div></li>
   </ol>
-  <img src="latin.svg" width="520" height="480" alt="ルンバを踊る男女のイラスト"></div>
+  <img src="teach.webp" width="1248" height="832" alt="先生が生徒と組んで、ステップを教えているイラスト"></div>
 </div></section>
 <section class="band steps" id="help"><div class="in">
   <h2>困ったとき</h2>
@@ -135,12 +138,29 @@ footer p{margin:0 0 8px}
   <details><summary>PCをつけたら自動で使えるようにしたい</summary><div><p>PC画面の「PCの設定」で「Windowsの起動時にBeatDeckも起動する」を選びます。次にサインインしたときから、画面を開かずに待機します。</p></div></details>
   <details><summary>終了のしかた</summary><div><p>PC画面の「終了」を押します。右下の時計の横にあるBeatDeckのアイコンを右クリックしても終了できます。アイコンが見えないときは「^」を押してください。ブラウザーを閉じただけでは終了しません。</p></div></details>
   <details><summary>新しい版への更新</summary><div><p>起動時に自動で確認し、ダウンロードします。PC画面にお知らせが出たら、BeatDeckを終了してもう一度開くと更新されます。レッスンの途中で切り替わることはありません。</p></div></details>
-  <details><summary>曲のバックアップとPCの買い替え</summary><div><p>PC画面の「ライブラリをバックアップ」で、曲とジャケットをZIPに保存できます。曲は <code>%LOCALAPPDATA%\BeatDeck</code> に、アプリとは別に保存しています。アンインストールの前にもバックアップをおすすめします。</p></div></details>
+</div></section>
+<section class="band" id="backup"><div class="in">
+  <h2>PCが壊れても、曲を戻せるように</h2>
+  <div class="pair">
+    <div><h3>ふだん：バックアップを取る</h3><p>CDを取り込んだり、曲を編集したりした日に、PC画面の「ライブラリをバックアップ」を押します。曲・曲名・ジャケットが1つのZIPになります。</p>
+    <p>ZIPは、USBメモリーや外付けディスクなど、<b>教室のPCとは別の場所</b>に移してください。CD1枚（1時間）で約635MBになります。新しいZIPが無事に保存できてから、古いものを消します。</p></div>
+    <div><h3>いざというとき：曲を戻す</h3><p>新しいPCにBeatDeckをインストールし、PC画面の「バックアップから戻す」でZIPを選びます。ZIPは展開せず、そのまま選んでください。</p>
+    <p>戻すのは、そのPCに無い曲だけです。今ある曲を上書きしたり消したりしないので、間違えて二度選んでも大丈夫です。</p></div>
+  </div>
+  <p class="note">お気に入りの★と、PCの設定はバックアップに入りません。PCが替わると接続先も変わるので、スマホでQRコードを読み直してください。アンインストールの前にもバックアップをおすすめします。</p>
+</div></section>
+<section class="band steps" id="network"><div class="in">
+  <h2>曲はインターネットに送りません</h2>
+  <div class="pair">
+    <div><h3>やりとりは教室のネットワークの中だけ</h3><p>曲、曲名、ジャケットの写真は教室のPCに保存し、スマホとは教室のネットワークの中で直接やりとりします。会員登録はありません。インターネットが使えないときも、Wi-Fiがつながっていれば再生と操作ができます。</p>
+    <p>インターネットを使うのは、起動時の新しい版の確認とダウンロード、そしてCDのジャケットを検索したときだけです。検索で送るのはCDの識別番号で、曲は送りません。</p></div>
+    <div><h3>Wi-Fiは、教室の人だけで使う</h3><p>同じWi-Fiにつながっている人は、誰でもBeatDeckの操作と曲の再生ができます。スマホとPCの間の通信は暗号化していません。</p>
+    <p>Wi-Fiにはパスワードをかけ、来客には別のWi-Fiを使ってもらってください。カフェなどの公共のWi-Fiでは使わないでください。</p></div>
+  </div>
 </div></section>
 <section class="band rights" id="rights"><div class="in">
   <h2>楽曲を使う前に</h2>
   <p>BeatDeckに楽曲は含まれません。レッスンで曲を流す、CDを取り込む、曲を編集するといった利用には、JASRACなどの管理団体との契約や権利者の許諾が必要になることがあります。手続きは利用する方が行ってください。教室の中だけで使う場合も同じです。</p>
-  <p>教室のWi-Fiにつながっている人は、誰でも曲の操作と再生ができます。来客には別のWi-Fiを使ってもらってください。</p>
 </div></section>
 </main>
 <footer class="band"><div class="in">
