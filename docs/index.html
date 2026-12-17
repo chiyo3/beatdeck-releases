@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeatDeck｜ダンス教室の音楽プレーヤー</title>
+<meta name="description" content="教室のWindows PCで曲を鳴らし、先生のスマホから選曲と速度を操作する音楽プレーヤーです。">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--pink:#ae2855;--deep:#292433;--soft:#fae9ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--deep);font:17px/1.8 system-ui,"Yu Gothic UI","Hiragino Sans",sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,80px) max(5vw,20px)}
+.in{max-width:1080px;margin:auto}
+h1{font-size:clamp(30px,3.7vw,44px);line-height:1.25;margin:0 0 18px;text-wrap:balance}
+h1 span{display:inline-block}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.35;margin:0 0 24px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:42em}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--pink)}
+a:focus-visible,summary:focus-visible{outline:3px solid #f59dbc;outline-offset:3px}
+.top{overflow:hidden;background:var(--deep);color:#fff;padding-top:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px;margin-bottom:clamp(32px,5vw,64px)}
+.brand img{width:42px;border-radius:10px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.shots{position:relative;padding:0 0 40px 12%}
+.shots img{border-radius:14px;box-shadow:0 18px 50px #0008}
+.shots .phone{position:absolute;left:0;bottom:0;width:27%;border:5px solid #0f0c14;border-radius:22px}
+.get{display:inline-block;background:#d23468;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px 28px;border-radius:14px;margin:10px 0 12px}
+.get:hover{background:#e04479}
+.top small{display:block;color:#d8cfdd;font-size:14px;line-height:1.7}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.three p{margin:0}
+.steps{background:var(--soft)}
+ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:24px}
+ol li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+ol li:before{content:counter(n);width:44px;height:44px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;display:grid;place-items:center}
+ol p{margin:0}
+.map{width:100%;height:auto;margin:8px 0 28px}
+.map text{fill:var(--deep);font-size:17px}.map .t{font-size:21px;font-weight:700}.map .l{fill:var(--pink);font-weight:700}.map .s{font-size:16px}
+.map .a{fill:none;stroke:var(--pink);stroke-width:4;marker-end:url(#tip)}.map .d{stroke-dasharray:9 7}.map .k{stroke-width:8;marker-end:none;stroke-linecap:round}
+.tall{display:none;max-width:420px;margin-inline:auto}.tall .t{font-size:17px}.tall text{font-size:15px}.tall .s{font-size:14px}
+@media(max-width:980px){.wide{display:none}.tall{display:block}}
+details{border-bottom:1px solid #e0cbd5}
+details:first-of-type{border-top:1px solid #e0cbd5}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0}
+details>div{padding:0 0 18px 22px}
+details ul{margin:0;padding-left:20px}
+code{background:#f3edf2;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere;font-size:.9em}
+.rights{background:#f6f2f5}
+footer{background:var(--deep);color:#e5dee9;font-size:15px}
+footer a{color:#ffb3cd;margin-right:20px}
+footer p{margin:0 0 8px}
+@media(max-width:760px){.hero,.three{grid-template-columns:minmax(0,1fr);gap:28px}.band{padding-inline:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <div class="brand"><img src="icon.png" alt="" width="180" height="180">BeatDeck</div>
+  <div class="hero">
+    <div>
+      <h1><span>教室の音楽を、</span><span>先生のスマホから。</span></h1>
+      <p>曲は教室のPCに入れて、アンプから鳴らします。先生は踊る場所に立ったまま、スマホで曲を選び、速さを変えられます。</p>
+      <a class="get" href="https://github.com/chiyo3/beatdeck-releases/releases/latest/download/BeatDeckApp-win-Setup.exe">Windows版をダウンロード</a>
+      <small>無料・約100MB・64ビット版のWindows用<br>スマホにアプリを入れる必要はありません</small>
+    </div>
+    <div class="shots"><img src="pc.png" width="1050" height="730" alt="PCの画面。アルバムが並び、下に再生パネルがある"><img class="phone" src="phone.png" width="780" height="1560" alt="スマホの画面。曲の一覧と再生パネルがある"></div>
+  </div>
+</div></header>
+<main>
+<section class="band how" id="how"><div class="in">
+  <h2>PCが音を出し、スマホが操作する</h2>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ae2855"/></marker>
+<symbol id="cdArt" viewBox="0 0 150 150"><circle cx="75" cy="75" r="73" fill="#d9d3e2"/><path d="M75 75L20 27A73 73 0 0 1 62 3zM75 75L130 123A73 73 0 0 1 88 147z" fill="#f4f0f8"/><circle cx="75" cy="75" r="27" fill="#b9b0c6"/><circle cx="75" cy="75" r="12" fill="#fff"/></symbol>
+<symbol id="pcArt" viewBox="0 0 300 190"><rect x="24" y="4" width="252" height="156" rx="12" fill="#292433"/><rect x="33" y="13" width="234" height="138" rx="5" fill="#faf8f8"/><g transform="translate(44 24)"><rect width="44" height="44" rx="6" fill="#8aa85a"/><circle cx="22" cy="22" r="16" fill="#292433"/><circle cx="22" cy="22" r="6" fill="#8aa85a"/></g><g transform="translate(98 24)"><rect width="44" height="44" rx="6" fill="#4d9d72"/><circle cx="22" cy="22" r="16" fill="#292433"/><circle cx="22" cy="22" r="6" fill="#4d9d72"/></g><g transform="translate(152 24)"><rect width="44" height="44" rx="6" fill="#4f9fb0"/><circle cx="22" cy="22" r="16" fill="#292433"/><circle cx="22" cy="22" r="6" fill="#4f9fb0"/></g><g transform="translate(206 24)"><rect width="44" height="44" rx="6" fill="#d07d93"/><circle cx="22" cy="22" r="16" fill="#292433"/><circle cx="22" cy="22" r="6" fill="#d07d93"/></g><g transform="translate(44 76)"><rect width="44" height="44" rx="6" fill="#b1628f"/><circle cx="22" cy="22" r="16" fill="#292433"/><circle cx="22" cy="22" r="6" fill="#b1628f"/></g><g transform="translate(98 76)"><rect width="44" height="44" rx="6" fill="#c9a054"/><circle cx="22" cy="22" r="16" fill="#292433"/><circle cx="22" cy="22" r="6" fill="#c9a054"/></g><g transform="translate(152 76)"><rect width="44" height="44" rx="6" fill="#6b86c4"/><circle cx="22" cy="22" r="16" fill="#292433"/><circle cx="22" cy="22" r="6" fill="#6b86c4"/></g><g transform="translate(206 76)"><rect width="44" height="44" rx="6" fill="#a774b8"/><circle cx="22" cy="22" r="16" fill="#292433"/><circle cx="22" cy="22" r="6" fill="#a774b8"/></g><rect x="33" y="129" width="234" height="22" fill="#463d52"/><path d="M144 133l14 7-14 7z" fill="#f68db1"/><path d="M0 162h300l-12 20a10 10 0 0 1-8 4H20a10 10 0 0 1-8-4z" fill="#8c8397"/></symbol>
+<symbol id="phoneArt" viewBox="0 0 80 150"><rect width="80" height="150" rx="13" fill="#292433"/><rect x="6" y="8" width="68" height="134" rx="7" fill="#faf8f8"/><g fill="#e3d9e2"><rect x="13" y="18" width="54" height="13" rx="4"/><rect x="13" y="37" width="54" height="13" rx="4"/><rect x="13" y="56" width="54" height="13" rx="4"/></g><path d="M6 80h68v55a7 7 0 0 1-7 7H13a7 7 0 0 1-7-7z" fill="#463d52"/><circle cx="40" cy="102" r="14" fill="#d23468"/><path d="M36 95l11 7-11 7z" fill="#fff"/><path d="M16 129h48" stroke="#a79db3" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="129" r="5" fill="#f68db1"/></symbol>
+<symbol id="ampArt" viewBox="0 0 190 150"><g id="spk"><rect width="58" height="146" rx="7" fill="#463d52"/><circle cx="29" cy="34" r="14" fill="#292433"/><circle cx="29" cy="34" r="5" fill="#a79db3"/><circle cx="29" cy="94" r="23" fill="#292433"/><circle cx="29" cy="94" r="9" fill="#a79db3"/></g><use href="#spk" x="132"/><rect x="63" y="96" width="64" height="50" rx="5" fill="#292433"/><circle cx="81" cy="121" r="10" fill="#f68db1"/><path d="M81 121v-8" stroke="#292433" stroke-width="3"/><path d="M100 115h18M100 127h18" stroke="#a79db3" stroke-width="4" stroke-linecap="round"/></symbol>
+</defs></svg>
+<svg class="map wide" viewBox="0 0 1080 490" role="img" aria-label="CDや音源を教室のPCに取り込むと、PCが曲のライブラリになる。PCはアンプとスピーカーにつないで音を出す。スマホは同じWi-FiからPCを操作するリモコンになる。">
+<text class="t" x="540" y="26" text-anchor="middle">PCが、曲のライブラリになる</text><use href="#pcArt" x="390" y="48" width="300" height="190"/>
+<use href="#cdArt" x="45" y="68" width="150" height="150"/><text class="t" x="120" y="256" text-anchor="middle">CDや手持ちの音源</text>
+<path class="a" d="M215 143H370"/><text class="l" x="292" y="126" text-anchor="middle">取り込む</text>
+<use href="#ampArt" x="880" y="68" width="190" height="150"/><text class="t" x="975" y="256" text-anchor="middle">アンプとスピーカー</text>
+<path class="a k" d="M708 143H860"/><text class="l" x="784" y="126" text-anchor="middle">必ずつなぐ</text><text class="s" x="784" y="172" text-anchor="middle">ケーブルか</text><text class="s" x="784" y="193" text-anchor="middle">Bluetooth</text>
+<use href="#phoneArt" x="500" y="336" width="80" height="150"/><path class="a d" d="M540 326V254"/><text class="l" x="560" y="297">同じWi-Fiで操作</text>
+<text class="t" x="606" y="400">スマホが、リモコンになる</text><text class="s" x="606" y="428">曲を選ぶ、速さを変える、止める</text></svg>
+<svg class="map tall" viewBox="0 0 360 680" role="img" aria-label="CDや音源を教室のPCに取り込むと、PCが曲のライブラリになる。PCはアンプとスピーカーにつないで音を出す。スマホは同じWi-FiからPCを操作するリモコンになる。">
+<use href="#cdArt" x="35" y="0" width="110" height="110"/><text class="t" x="90" y="136" text-anchor="middle">CDや音源</text>
+<use href="#phoneArt" x="241" y="0" width="58" height="110"/><text class="t" x="270" y="136" text-anchor="middle">スマホがリモコン</text>
+<path class="a" d="M90 150V212"/><text class="l" x="104" y="186">取り込む</text><path class="a d" d="M270 150V212"/><text class="l" x="256" y="186" text-anchor="end">Wi-Fi</text>
+<use href="#pcArt" x="50" y="224" width="260" height="165"/><text class="t" x="180" y="418" text-anchor="middle">PCが曲のライブラリ</text>
+<path class="a k" d="M180 434V500"/><text class="l" x="198" y="462">必ずつなぐ</text><text class="s" x="198" y="484">ケーブルかBluetooth</text>
+<use href="#ampArt" x="85" y="514" width="190" height="130"/><text class="t" x="180" y="672" text-anchor="middle">アンプとスピーカー</text></svg>
+  <p>音はPCから出るので、PCとアンプをつないでおく必要があります。スマホはPCと同じWi-Fiにつなぎます。CDの取り込みには、PCのCDドライブ（外付けでも可）を使います。</p>
+</div></section>
+<section class="band steps"><div class="in three">
+  <div><h3>速さを変えて練習</h3><p>原曲の70〜130%まで、1%ずつ変えられます。音の高さは変わりません。</p></div>
+  <div><h3>5秒後に再生</h3><p>ボタンを押してから位置につけます。1曲リピートと、曲間を空けた連続再生もできます。</p></div>
+  <div><h3>CDも、手持ちの音源も</h3><p>音楽CDの取り込みと、WAV・MP3・M4A・WMAの追加ができます。曲を切ったりつないだりする編集もできます。</p></div>
+</div></section>
+<section class="band" id="install"><div class="in">
+  <h2>はじめかた</h2>
+  <ol>
+    <li><div><h3>PCにインストールする</h3><p>ダウンロードした <code>BeatDeckApp-win-Setup.exe</code> を開きます。管理者の権限は要りません。</p></div></li>
+    <li><div><h3>警告が出たら、入手元を確かめる</h3><p>まだ発行元の署名がないため、「WindowsによってPCが保護されました」と出ることがあります。このページからダウンロードしたファイルなら、「詳細情報」→「実行」で進めます。</p></div></li>
+    <li><div><h3>ネットワークを選び、接続を許可する</h3><p>選択画面が出たら、先生のスマホと同じネットワークを選びます。ファイアウォールの確認では「プライベート ネットワーク」を許可します。</p></div></li>
+    <li><div><h3>スマホでQRコードを読む</h3><p>スマホを教室のWi-Fiにつなぎ、PC画面の「スマホを接続」を押して、出てきたQRコードをカメラで読みます。</p></div></li>
+    <li><div><h3>アンプから音を出す</h3><p>PCとアンプを音声ケーブルかBluetoothでつなぎ、音の出力先をWindowsの「設定」→「システム」→「サウンド」で選びます。</p></div></li>
+  </ol>
+</div></section>
+<section class="band steps" id="help"><div class="in">
+  <h2>困ったとき</h2>
+  <details open><summary>スマホからつながらない</summary><div><ul>
+    <li>スマホがPCと同じWi-Fiにつながっているか確かめます。来客用のWi-Fiやモバイル通信ではつながりません。</li>
+    <li>Windowsの「設定」→「ネットワークとインターネット」で、使っている接続を開き、「プライベート ネットワーク」を選びます。</li>
+    <li>スタートで「ファイアウォールによるアプリケーションの許可」を検索して開きます。「設定の変更」を押し、BeatDeckの左と「プライベート」にチェックを入れて「OK」を押します。この操作には管理者の権限が要ります。</li>
+    <li>前はつながったのに急につながらなくなったら、QRコードを読み直します。PCのアドレスが変わった可能性があります。</li>
+  </ul></div></details>
+  <details><summary>PCをつけたら自動で使えるようにしたい</summary><div><p>PC画面の「PCの設定」で「Windowsの起動時にBeatDeckも起動する」を選びます。次にサインインしたときから、画面を開かずに待機します。</p></div></details>
+  <details><summary>終了のしかた</summary><div><p>PC画面の「終了」を押します。右下の時計の横にあるBeatDeckのアイコンを右クリックしても終了できます。アイコンが見えないときは「^」を押してください。ブラウザーを閉じただけでは終了しません。</p></div></details>
+  <details><summary>新しい版への更新</summary><div><p>起動時に自動で確認し、ダウンロードします。PC画面にお知らせが出たら、BeatDeckを終了してもう一度開くと更新されます。レッスンの途中で切り替わることはありません。</p></div></details>
+  <details><summary>曲のバックアップとPCの買い替え</summary><div><p>PC画面の「ライブラリをバックアップ」で、曲とジャケットをZIPに保存できます。曲は <code>%LOCALAPPDATA%\BeatDeck</code> に、アプリとは別に保存しています。アンインストールの前にもバックアップをおすすめします。</p></div></details>
+</div></section>
+<section class="band rights" id="rights"><div class="in">
+  <h2>楽曲を使う前に</h2>
+  <p>BeatDeckに楽曲は含まれません。レッスンで曲を流す、CDを取り込む、曲を編集するといった利用には、JASRACなどの管理団体との契約や権利者の許諾が必要になることがあります。手続きは利用する方が行ってください。教室の中だけで使う場合も同じです。</p>
+  <p>教室のWi-Fiにつながっている人は、誰でも曲の操作と再生ができます。来客には別のWi-Fiを使ってもらってください。</p>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+  <p>個人とダンス教室は無料で使えます。再配布は禁止です。無保証で提供しています。</p>
+  <p><a href="https://github.com/chiyo3/beatdeck-releases/blob/master/LICENSE.txt">利用許諾</a><a href="https://github.com/chiyo3/beatdeck-releases/releases">すべての版</a><a href="https://github.com/chiyo3/beatdeck-releases">GitHub</a></p>
+</div></footer>
+</body></html>
